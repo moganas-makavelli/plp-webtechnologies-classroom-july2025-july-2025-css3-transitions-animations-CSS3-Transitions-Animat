@@ -1,0 +1,87 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+}
+
+/* * 🎨✨ Part 1: CSS3 Transitions and Animations
+ * This section uses CSS transitions and keyframe animations to create visual effects.
+ */
+
+/* Button hover effect with a smooth transition */
+.btn-hover-effect {
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-hover-effect:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+/* Continuous pulse animation using @keyframes */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+/* * CSS for the box that will be animated by JavaScript 
+ * It starts hidden and is then animated to slide in.
+ */
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.box-container {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.animated-box {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    transform: translateY(100%);
+    opacity: 0;
+}
+
+/* * Class to trigger the animation. JavaScript will add this class. 
+ */
+.is-visible {
+    animation: slideInUp 0.6s ease-out forwards;
+}
+
+/* A fade out animation for the message box */
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.fade-out {
+    animation: fadeOut 0.5s forwards;
+}
